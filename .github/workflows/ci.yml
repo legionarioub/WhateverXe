@@ -43,7 +43,7 @@ jobs:
           ln -s "$GITHUB_WORKSPACE/build/dependencies/Lilu/Lilu/Library" Lilu.kext/Contents/Resources/Library
       - name: Apply NP950 patch
         shell: bash
-        run: base64 -d < np950.patch.gz.b64 | gunzip | git apply -v
+        run: for f in $(ls np950*.gz.b64 | LC_ALL=C sort); do echo "$f"; base64 -d < "$f" | gunzip | git apply -v || exit 1; done
       - name: CPU tests
         continue-on-error: true
         run: python3 tools/test.py
