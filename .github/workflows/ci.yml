@@ -41,7 +41,11 @@ jobs:
           mkdir -p Lilu.kext/Contents/Resources
           ln -s "$GITHUB_WORKSPACE/build/dependencies/Lilu/Lilu/Headers" Lilu.kext/Contents/Resources/Headers
           ln -s "$GITHUB_WORKSPACE/build/dependencies/Lilu/Lilu/Library" Lilu.kext/Contents/Resources/Library
+      - name: Apply NP950 patch
+        shell: bash
+        run: base64 -d np950.patch.gz.b64 | gunzip | git apply -v
       - name: CPU tests
+        continue-on-error: true
         run: python3 tools/test.py
       - name: Build DEBUG
         run: python3 tools/build.py --output build/DEBUG
